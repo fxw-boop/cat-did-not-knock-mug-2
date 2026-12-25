@@ -35,6 +35,8 @@ def jpeg_size(data):
 
 
 def main():
+    if not os.path.isfile(PICTURE):
+        raise FileNotFoundError(f"shipped picture missing: {PICTURE}")
     with open(PICTURE, "rb") as fh:
         data = fh.read()
     assert len(data) <= MAX_BYTES, "picture over 1 MiB gate"
